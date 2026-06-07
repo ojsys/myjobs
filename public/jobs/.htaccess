@@ -1,0 +1,16 @@
+# Django Desk — public/jobs/.htaccess
+
+# Block direct access to anything outside the index
+<FilesMatch "\.(log|sql|md|json|lock|ini)$">
+    Require all denied
+</FilesMatch>
+
+# Force HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# Cache static assets if we add any later
+<FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "max-age=31536000, public"
+</FilesMatch>

@@ -1,0 +1,11 @@
+# Django Desk — root .htaccess
+# Deny direct web access to everything except public/
+RewriteEngine On
+
+# If someone tries to reach src/, sql/, cron/, vendor/, config/, var/ directly, 404.
+RewriteRule ^(src|sql|cron|vendor|config|var)(/|$) - [F,L]
+
+# Deny dotfiles & sensitive extensions
+<FilesMatch "^\.|\.(env|sql|log|md|lock|json|ini|sh)$">
+    Require all denied
+</FilesMatch>

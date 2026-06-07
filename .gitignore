@@ -1,0 +1,7 @@
+/vendor/
+/var/
+/config/config.php
+*.log
+.DS_Store
+.idea/
+.vscode/
